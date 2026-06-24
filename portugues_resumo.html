@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔬 Resumo — Laboratório da Língua | Português 7º ano</title>
+<style>
+  :root{
+    --lab:#0d9488; --lab-esc:#0f766e; --lab-claro:#5eead4;
+    --lima:#65a30d; --lima-claro:#bef264;
+    --coral:#e11d48; --coral-claro:#fecdd3;
+    --ambar:#f59e0b; --ambar-claro:#fef3c7;
+    --tinta:#134e4a; --tinta2:#3f6260; --papel:#ecfeff; --branco:#ffffff;
+    --verde-ok:#16a34a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.6;padding:16px;font-size:17px;}
+  .container{max-width:880px;margin:0 auto;}
+  .topo{background:linear-gradient(135deg,#0d9488,#0f766e 55%,#0e7490);border-radius:18px;padding:30px 26px;color:#fff;text-align:center;box-shadow:0 8px 24px rgba(13,148,136,.3);margin-bottom:18px;}
+  .topo h1{font-size:1.8em;margin-bottom:6px;}
+  .topo .sub{opacity:.95;}
+  .topo .narr{margin-top:12px;font-style:italic;font-size:.92em;border-top:1px dashed rgba(255,255,255,.4);padding-top:10px;color:#cffafe;}
+
+  .painel{background:var(--branco);border:1.5px solid var(--lab-claro);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;}
+  .painel .salvo{font-size:.82em;color:var(--tinta2);}
+  .painel button{border:none;border-radius:8px;padding:7px 12px;font-size:.8em;font-weight:700;cursor:pointer;color:#fff;}
+  .b-exp{background:var(--lab);} .b-imp{background:var(--lima);} .b-zerar{background:var(--coral);}
+
+  .nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  .nav a{background:var(--branco);border:2px solid var(--lab-claro);color:var(--lab-esc);text-decoration:none;padding:8px 14px;border-radius:20px;font-size:.85em;font-weight:700;}
+  .nav a:hover{background:var(--lab);color:#fff;}
+
+  .secao{background:var(--branco);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 3px 10px rgba(0,0,0,.05);border-top:6px solid var(--lab);}
+  .secao h2{color:var(--lab-esc);font-size:1.35em;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+  .secao .ref{font-size:.78em;color:var(--tinta2);background:#f1f5f9;padding:2px 10px;border-radius:10px;font-weight:600;}
+  .secao>p{margin:10px 0;}
+  b,strong{color:var(--lab-esc);}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0;}
+  .ficha{background:#f0fdfa;border:1.5px solid var(--lab-claro);border-radius:12px;padding:14px;}
+  .ficha .ft{font-weight:800;color:var(--lab-esc);margin-bottom:6px;font-size:1.02em;}
+  .ficha .ex{font-style:italic;color:var(--tinta2);font-size:.92em;margin-top:6px;}
+
+  .postit{background:var(--ambar-claro);border:1px solid var(--ambar);border-radius:8px;padding:12px 14px;margin:12px 0;box-shadow:2px 2px 6px rgba(0,0,0,.08);}
+  .postit b{color:#b45309;}
+  .pegadinha{background:#fff1f2;border:2px solid var(--coral);border-radius:10px;padding:12px 14px;margin:12px 0;}
+  .pegadinha b{color:var(--coral);}
+
+  /* FLIP CARDS */
+  .flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0;}
+  .flip{background:transparent;height:150px;perspective:1000px;cursor:pointer;}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+  .flip.viro .flip-in{transform:rotateY(180deg);}
+  .flip-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;}
+  .flip-frente{background:linear-gradient(135deg,#0d9488,#0e7490);color:#fff;}
+  .flip-frente .fc-t{font-weight:800;font-size:1.05em;}
+  .flip-frente .fc-d{font-size:.78em;opacity:.85;margin-top:8px;}
+  .flip-verso{background:#f7fee7;border:2px solid var(--lima);color:var(--tinta);transform:rotateY(180deg);font-size:.9em;}
+
+  .tabela{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92em;}
+  .tabela th{background:var(--lab);color:#fff;padding:8px;text-align:left;}
+  .tabela td{border:1px solid #cbd5d1;padding:8px;}
+  .tabela tr:nth-child(even){background:#f0fdfa;}
+
+  .glossario dt{font-weight:800;color:var(--lab-esc);margin-top:8px;}
+  .glossario dd{margin-left:0;color:var(--tinta);}
+
+  .notas{margin-top:14px;}
+  .notas label{font-weight:700;color:var(--lab-esc);font-size:.9em;}
+  .notas textarea{width:100%;min-height:60px;border:1.5px solid var(--lab-claro);border-radius:8px;padding:8px;font-family:inherit;margin-top:6px;resize:vertical;}
+  .estudei{margin-top:10px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--verde-ok);cursor:pointer;font-size:.9em;}
+  .estudei input{width:20px;height:20px;}
+  .rodape{text-align:center;color:var(--lab-esc);font-style:italic;padding:16px;}
+  @media(max-width:600px){.topo h1{font-size:1.35em;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="topo">
+    <h1>🔬 Resumo Visual — Laboratório da Língua</h1>
+    <div class="sub">Português · 7º ano · Prova de 25/06</div>
+    <div class="narr">Coloque cada frase no microscópio! Aqui estão os 6 experimentos do laboratório, com fichas, flip cards (clique para virar), post-its de dica e alertas de armadilha. Toque em "✓ Estudei" ao terminar cada experimento.</div>
+  </div>
+
+  <div class="painel">
+    <div class="salvo" id="salvoInfo">💾 Progresso salvo automaticamente neste navegador.</div>
+    <div>
+      <button class="b-exp" onclick="exportar()">📥 Exportar</button>
+      <button class="b-imp" onclick="document.getElementById('arq').click()">📤 Importar</button>
+      <button class="b-zerar" onclick="zerar()">🗑️ Zerar</button>
+      <input type="file" id="arq" accept=".json" style="display:none" onchange="importar(event)">
+    </div>
+  </div>
+
+  <div class="nav">
+    <a href="#e1">1 · Oração & predicado</a>
+    <a href="#e2">2 · Tipos de predicado</a>
+    <a href="#e3">3 · Nominal</a>
+    <a href="#e4">4 · Verbal & transitividade</a>
+    <a href="#e5">5 · Estrangeirismo</a>
+    <a href="#e6">6 · Senão / se não</a>
+    <a href="#glo">📖 Glossário</a>
+  </div>
+
+  <!-- EXPERIMENTO 1 -->
+  <div class="secao" id="e1">
+    <h2>🧪 Experimento 1 — Oração, sujeito e predicado <span class="ref">pp. 178–181</span></h2>
+    <p>Toda <b>oração</b> gira em torno de um <b>verbo</b>. Sem verbo, não há oração (no máximo, uma frase nominal). A oração tem duas partes: o <b>sujeito</b> (de quem se fala) e o <b>predicado</b> (tudo o que se informa sobre o sujeito — incluindo o próprio verbo).</p>
+    <div class="cards">
+      <div class="ficha"><div class="ft">🔎 Sempre comece pelo verbo</div>É ele que revela os outros termos. Ache o verbo, depois pergunte "quem?" para achar o sujeito.<div class="ex">Esse valentão TEM muitos aliados.</div></div>
+      <div class="ficha"><div class="ft">↔️ Ordem direta x inversa</div>Direta: sujeito + predicado. Inversa: o sujeito vai para o fim, dando destaque.<div class="ex">"Tem muitos aliados esse valentão."</div></div>
+      <div class="ficha"><div class="ft">🤝 Concordância</div>O verbo concorda com o sujeito em número e pessoa. Sujeito composto → verbo no plural.<div class="ex">O pai e o diretor AGUARDAVAM.</div></div>
+    </div>
+    <div class="postit">📌 <b>Dica de prova:</b> não confie na posição! Em "No portão, esperava-a a mãe", o sujeito é "a mãe" (está no fim, em ordem inversa). Pergunte sempre "quem?" ao verbo.</div>
+    <div class="pegadinha">⚠️ <b>Armadilha:</b> o predicado NÃO é "só o que vem depois do verbo". O verbo faz parte do predicado.</div>
+    <div class="notas"><label for="n1">📝 Minhas anotações:</label><textarea id="n1" data-nota="1" oninput="nota(1,this.value)"></textarea></div>
+    <label class="estudei"><input type="checkbox" data-est="1" onchange="estudei(1,this.checked)"> ✓ Estudei este experimento</label>
+  </div>
+
+  <!-- EXPERIMENTO 2 -->
+  <div class="secao" id="e2">
+    <h2>🧪 Experimento 2 — Os 3 tipos de predicado <span class="ref">pp. 195, 215</span></h2>
+    <p>Depois de achar o predicado, descubra o <b>tipo</b>. Clique nas fichas para virar:</p>
+    <div class="flips">
+      <div class="flip" onclick="this.classList.toggle('viro')"><div class="flip-in">
+        <div class="flip-face flip-frente"><div class="fc-t">🟢 Predicado nominal</div><div class="fc-d">clique para ver</div></div>
+        <div class="flip-face flip-verso">Núcleo = um <b>nome</b> (característica). Tem verbo de ligação. <i>"A prova está difícil."</i></div>
+      </div></div>
+      <div class="flip" onclick="this.classList.toggle('viro')"><div class="flip-in">
+        <div class="flip-face flip-frente"><div class="fc-t">🔵 Predicado verbal</div><div class="fc-d">clique para ver</div></div>
+        <div class="flip-face flip-verso">Núcleo = um <b>verbo de ação</b>. <i>"O menino perdoou a ofensa."</i></div>
+      </div></div>
+      <div class="flip" onclick="this.classList.toggle('viro')"><div class="flip-in">
+        <div class="flip-face flip-frente"><div class="fc-t">🟣 Verbonominal</div><div class="fc-d">clique para ver</div></div>
+        <div class="flip-face flip-verso"><b>Dois núcleos</b>: verbo de ação + nome (característica). <i>"Os alunos chegaram cansados."</i></div>
+      </div></div>
+    </div>
+    <div class="postit">📌 <b>Pergunta-chave:</b> qual é a palavra mais importante sobre o sujeito? Característica (nome) → nominal. Ação → verbal. As duas → verbonominal.</div>
+    <div class="notas"><label for="n2">📝 Minhas anotações:</label><textarea id="n2" data-nota="2" oninput="nota(2,this.value)"></textarea></div>
+    <label class="estudei"><input type="checkbox" data-est="2" onchange="estudei(2,this.checked)"> ✓ Estudei este experimento</label>
+  </div>
+
+  <!-- EXPERIMENTO 3 -->
+  <div class="secao" id="e3">
+    <h2>🧪 Experimento 3 — Predicado nominal <span class="ref">pp. 195–200</span></h2>
+    <p>Fórmula: <b>predicado nominal = verbo de ligação + predicativo do sujeito</b>. O verbo de ligação não tem ação; ele só liga o sujeito a uma <b>característica</b> (o predicativo).</p>
+    <div class="cards">
+      <div class="ficha"><div class="ft">🔗 Verbos de ligação</div>ser, estar, parecer, permanecer, andar, ficar, continuar, tornar-se, virar.<div class="ex">...desde que liguem a uma característica do sujeito!</div></div>
+      <div class="ficha"><div class="ft">⭐ Predicativo do sujeito</div>A característica do sujeito que aparece no predicado. Pode ser adjetivo, substantivo, pronome ou numeral.<div class="ex">"O congresso estava LOTADO."</div></div>
+    </div>
+    <div class="pegadinha">⚠️ <b>Armadilha clássica:</b> o mesmo verbo muda tudo conforme o contexto!<br>"Paulo está <u>doente</u>." → ligação (nominal).<br>"Paulo está <u>no hospital</u>." → ação/lugar (verbal).</div>
+    <div class="pegadinha">⚠️ <b>Cuidado:</b> a característica precisa estar NO PREDICADO. Em "A menina de óculos surpreendeu todos", as características ("de óculos") estão dentro do sujeito → o predicado é verbal, não nominal.</div>
+    <div class="postit">📌 As questões de prova (Mackenzie, PUC, Unimep) adoram comparar duas frases parecidas: "Paula anda desanimada" (nominal) x "Paula anda rapidamente" (verbal). Olhe se há característica ligada ao sujeito.</div>
+    <div class="notas"><label for="n3">📝 Minhas anotações:</label><textarea id="n3" data-nota="3" oninput="nota(3,this.value)"></textarea></div>
+    <label class="estudei"><input type="checkbox" data-est="3" onchange="estudei(3,this.checked)"> ✓ Estudei este experimento</label>
+  </div>
+
+  <!-- EXPERIMENTO 4 -->
+  <div class="secao" id="e4">
+    <h2>🧪 Experimento 4 — Predicado verbal e transitividade <span class="ref">pp. 215–217</span></h2>
+    <p>O predicado verbal tem um <b>verbo de ação</b>. Esses verbos se classificam pela <b>transitividade</b> (se a ação precisa ou não de complemento):</p>
+    <table class="tabela">
+      <tr><th>Tipo</th><th>A ação...</th><th>Exemplo</th></tr>
+      <tr><td><b>Intransitivo (VI)</b></td><td>NÃO precisa de complemento</td><td>"A raiva passa." (passa o quê? — nada)</td></tr>
+      <tr><td><b>Transitivo direto (VTD)</b></td><td>precisa de objeto, SEM preposição</td><td>"Perdoou a ofensa." (o quê?)</td></tr>
+      <tr><td><b>Transitivo indireto (VTI)</b></td><td>precisa de objeto, COM preposição</td><td>"Perdoou ao agressor." (a quem?)</td></tr>
+      <tr><td><b>Bitransitivo (VTD+VTI)</b></td><td>precisa de DOIS objetos</td><td>"Perdoou a ofensa ao agressor."</td></tr>
+    </table>
+    <div class="postit">📌 <b>Truque do prefixo:</b> <b>IN</b>transitivo lembra "não" — a ação não transita para objeto nenhum.</div>
+    <div class="pegadinha">⚠️ <b>Armadilha:</b> a transitividade depende do contexto. O mesmo verbo pode ser intransitivo numa frase e transitivo em outra. Analise a oração inteira, nunca o verbo sozinho.</div>
+    <div class="notas"><label for="n4">📝 Minhas anotações:</label><textarea id="n4" data-nota="4" oninput="nota(4,this.value)"></textarea></div>
+    <label class="estudei"><input type="checkbox" data-est="4" onchange="estudei(4,this.checked)"> ✓ Estudei este experimento</label>
+  </div>
+
+  <!-- EXPERIMENTO 5 -->
+  <div class="secao" id="e5">
+    <h2>🧪 Experimento 5 — Estrangeirismo <span class="ref">pp. 175–176</span></h2>
+    <p><b>Estrangeirismo</b> (ou empréstimo) é o uso de palavras de outra língua ainda <b>não adaptadas</b> ao português. Hoje vêm muito do inglês; antes do século XX, a moda era o francês.</p>
+    <div class="cards">
+      <div class="ficha"><div class="ft">🎯 Por que usamos?</div>Para nomear algo novo (<i>podcast, lockdown</i>), comunicar rápido (<i>shopping, jeans</i>), dar ênfase a produtos (<i>delivery, sale</i>) ou por falta de palavra exata (<i>design, spam</i>).</div>
+      <div class="ficha"><div class="ft">🇧🇷 Aportuguesamento</div>Com o tempo, alguns viram nacionais: <b>estresse, chique, gol, gangue, garçom, futebol</b>.</div>
+    </div>
+    <div class="pegadinha">⚠️ <b>Atenção da prova:</b> em textos formais e vestibulares, o estrangeirismo é tratado como <b>barbarismo</b> (desvio da norma). Quando usado, deve vir entre <b>aspas</b> ou em <b>itálico</b>.</div>
+    <div class="postit">📌 Sabe achar correspondentes em português? <i>feedback</i> → retorno/avaliação; <i>download</i> → baixar; <i>self-service</i> → autosserviço; <i>milkshake</i> → batida de leite.</div>
+    <div class="notas"><label for="n5">📝 Minhas anotações:</label><textarea id="n5" data-nota="5" oninput="nota(5,this.value)"></textarea></div>
+    <label class="estudei"><input type="checkbox" data-est="5" onchange="estudei(5,this.checked)"> ✓ Estudei este experimento</label>
+  </div>
+
+  <!-- EXPERIMENTO 6 -->
+  <div class="secao" id="e6">
+    <h2>🧪 Experimento 6 — "Senão" x "se não" <span class="ref">pp. 192–193</span></h2>
+    <p>O teste mágico: tente trocar por <b>"caso não"</b>. Se couber → <b>separado</b> ("se não"). Se não couber → <b>junto</b> ("senão").</p>
+    <table class="tabela">
+      <tr><th>Escrita</th><th>Sentido</th><th>Exemplo</th></tr>
+      <tr><td><b>senão</b></td><td>caso contrário</td><td>"Diga a verdade, senão será desmascarado."</td></tr>
+      <tr><td><b>senão</b></td><td>mas, porém (mas sim)</td><td>"Não brigava só na escola, senão em todo lugar."</td></tr>
+      <tr><td><b>senão</b></td><td>a não ser / com exceção de</td><td>"Não dirigia outra palavra senão insultos."</td></tr>
+      <tr><td><b>senão</b></td><td>defeito, falha (substantivo)</td><td>"Havia um senão no projeto."</td></tr>
+      <tr><td><b>se não</b></td><td>caso não / quando não</td><td>"Se não falar a verdade, será desmascarado."</td></tr>
+    </table>
+    <div class="postit">📌 <b>Macete:</b> "se não" é a única forma que aceita a troca por "caso não". Decore esse teste e você acerta sempre.</div>
+    <div class="pegadinha">⚠️ <b>Armadilha:</b> "Para que servem os amigos, <u>se não</u> para consolar?" — aqui é SEPARADO (caso não). Já "Liberdade não é nada, <u>senão</u> a distância entre a caça e o caçador" é JUNTO (a não ser).</div>
+    <div class="notas"><label for="n6">📝 Minhas anotações:</label><textarea id="n6" data-nota="6" oninput="nota(6,this.value)"></textarea></div>
+    <label class="estudei"><input type="checkbox" data-est="6" onchange="estudei(6,this.checked)"> ✓ Estudei este experimento</label>
+  </div>
+
+  <!-- GLOSSÁRIO -->
+  <div class="secao" id="glo">
+    <h2>📖 Glossário do laboratório</h2>
+    <dl class="glossario">
+      <dt>Oração</dt><dd>Enunciado organizado em torno de um verbo.</dd>
+      <dt>Sujeito</dt><dd>Termo de quem o verbo fala.</dd>
+      <dt>Predicado</dt><dd>Tudo o que se informa sobre o sujeito (inclui o verbo).</dd>
+      <dt>Verbo de ligação</dt><dd>Verbo sem ação que liga o sujeito a uma característica (ser, estar, ficar, parecer...).</dd>
+      <dt>Predicativo do sujeito</dt><dd>A característica do sujeito localizada no predicado.</dd>
+      <dt>Verbo de ação</dt><dd>Verbo cheio de significado, que indica o que o sujeito faz ou o que acontece.</dd>
+      <dt>Transitividade</dt><dd>Relação do verbo com seu complemento (intransitivo, transitivo direto, indireto, bitransitivo).</dd>
+      <dt>Estrangeirismo</dt><dd>Uso de palavra estrangeira ainda não adaptada à língua.</dd>
+      <dt>Barbarismo</dt><dd>Desvio da norma-padrão (como pode ser visto o estrangeirismo em textos formais).</dd>
+    </dl>
+  </div>
+
+  <div class="rodape">🔬 Experimentos concluídos = prova dominada. Vá com confiança, cientista das palavras!</div>
+</div>
+
+<script>
+const CHAVE='port7_25jun_resumo_v1';
+let estado=JSON.parse(localStorage.getItem(CHAVE)||'null')||{notas:{},estudei:{}};
+function salvar(){estado.ts=new Date().toLocaleString('pt-BR');localStorage.setItem(CHAVE,JSON.stringify(estado));document.getElementById('salvoInfo').textContent='💾 Salvo · último: '+estado.ts;}
+function nota(i,v){estado.notas[i]=v;salvar();}
+function estudei(i,c){estado.estudei[i]=c;salvar();}
+function carregar(){
+  for(const i in estado.notas){const el=document.querySelector('[data-nota="'+i+'"]');if(el)el.value=estado.notas[i];}
+  for(const i in estado.estudei){const el=document.querySelector('[data-est="'+i+'"]');if(el)el.checked=estado.estudei[i];}
+  if(estado.ts)document.getElementById('salvoInfo').textContent='💾 Salvo · último: '+estado.ts;
+}
+function exportar(){const b=new Blob([JSON.stringify(estado,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='resumo_portugues_progresso.json';a.click();}
+function importar(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{estado=JSON.parse(ev.target.result);salvar();carregar();alert('Progresso importado! 🎉');}catch(_){alert('Arquivo inválido.');}};r.readAsText(f);}
+function zerar(){if(confirm('Apagar anotações e marcações deste resumo?')){estado={notas:{},estudei:{}};localStorage.removeItem(CHAVE);document.querySelectorAll('[data-nota]').forEach(t=>t.value='');document.querySelectorAll('[data-est]').forEach(c=>c.checked=false);document.getElementById('salvoInfo').textContent='💾 Progresso salvo automaticamente neste navegador.';}}
+carregar();
+</script>
+</body>
+</html>

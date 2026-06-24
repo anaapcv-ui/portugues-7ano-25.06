@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚔️ Simulado — Laboratório da Língua | Português 7º ano</title>
+<style>
+  :root{--azul:#1e3a8a;--azul2:#1d4ed8;--lab:#0d9488;--lima:#65a30d;--coral:#dc2626;--ambar:#f59e0b;--roxo:#7c3aed;--tinta:#0f172a;--tinta2:#475569;--papel:#eef2ff;--branco:#fff;--verde:#16a34a;--cinza:#94a3b8;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.6;padding:16px;font-size:17px;}
+  .container{max-width:820px;margin:0 auto;}
+  .topo{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);border-radius:18px;padding:26px;color:#fff;text-align:center;margin-bottom:16px;box-shadow:0 8px 24px rgba(30,58,138,.3);}
+  .topo h1{font-size:1.6em;margin-bottom:6px;}
+  .topo .sub{opacity:.95;font-size:.95em;}
+  .instr{background:var(--branco);border:1.5px solid #c7d2fe;border-radius:12px;padding:14px 18px;margin-bottom:16px;font-size:.92em;}
+  .instr b{color:var(--azul);}
+  .painel{background:var(--branco);border:1.5px solid #c7d2fe;border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;}
+  .painel .salvo{font-size:.8em;color:var(--tinta2);}
+  .painel button{border:none;border-radius:8px;padding:6px 11px;font-size:.78em;font-weight:700;cursor:pointer;color:#fff;}
+  .b-exp{background:var(--azul2);}.b-imp{background:var(--lima);}.b-zerar{background:var(--coral);}
+  .prog{position:sticky;top:8px;background:var(--branco);border:1.5px solid #c7d2fe;border-radius:12px;padding:10px 14px;margin-bottom:16px;z-index:20;}
+  .prog .lab{display:flex;justify-content:space-between;font-size:.85em;font-weight:700;color:var(--azul);margin-bottom:5px;}
+  .prog-track{height:12px;background:#dbeafe;border-radius:8px;overflow:hidden;}
+  .prog-fill{height:100%;background:linear-gradient(90deg,var(--azul2),var(--roxo));width:0;transition:width .3s;}
+  .q-card{background:var(--branco);border:2px solid #cbd5e1;border-radius:14px;padding:18px;margin-bottom:16px;}
+  .q-card.respondida{border-color:#c7d2fe;}
+  .q-card.faltando{animation:shake .5s;border-color:var(--coral);}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+  .q-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .q-num{background:var(--azul2);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;}
+  .q-badge{font-size:.68em;font-weight:800;padding:3px 9px;border-radius:10px;}
+  .b-mc{background:#dbeafe;color:#1e40af;}.b-vf{background:#ede9fe;color:#6d28d9;}.b-som{background:#fee2e2;color:#b91c1c;}.b-disc{background:#fef3c7;color:#b45309;}
+  .q-texto{margin-bottom:10px;font-weight:600;}
+  .q-frase{display:block;background:#eef2ff;border-left:4px solid var(--azul2);padding:8px 12px;border-radius:6px;margin:8px 0;font-style:italic;}
+  .q-afirm{background:#faf5ff;border:1px solid #ddd6fe;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95em;}
+  .q-afirm div{margin:3px 0;}
+  .opcoes{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+  .opcao{display:flex;gap:10px;align-items:flex-start;border:2px solid #e2e8f0;border-radius:10px;padding:10px 12px;cursor:pointer;transition:.15s;}
+  .opcao:hover{border-color:#c7d2fe;background:#eef2ff;}
+  .opcao.sel{border-color:var(--azul2);background:#dbeafe;}
+  .opcao-letra{background:#e2e8f0;color:var(--tinta);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8em;flex-shrink:0;}
+  .opcao.sel .opcao-letra{background:var(--azul2);color:#fff;}
+  .opcao.gab-certa{border-color:var(--verde);background:#dcfce7;}
+  .opcao.errada-marc{border-color:var(--coral);background:#fee2e2;}
+  /* somatório */
+  .som-itens{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+  .som-item{display:flex;gap:10px;align-items:flex-start;border:2px solid #e2e8f0;border-radius:10px;padding:10px 12px;cursor:pointer;}
+  .som-item.sel{border-color:var(--coral);background:#fee2e2;}
+  .som-val{background:#fecaca;color:#991b1b;border-radius:6px;padding:2px 8px;font-weight:800;font-size:.8em;flex-shrink:0;min-width:32px;text-align:center;}
+  .som-item.sel .som-val{background:var(--coral);color:#fff;}
+  .som-soma{margin-top:10px;font-weight:800;color:var(--coral);}
+  .som-item.gab-certa{border-color:var(--verde);background:#dcfce7;}
+  .som-item.gab-certa .som-val{background:var(--verde);color:#fff;}
+  textarea.disc{width:100%;min-height:80px;border:2px solid #e2e8f0;border-radius:10px;padding:10px;font-family:inherit;font-size:.95em;resize:vertical;}
+  textarea.disc.ok{border-color:var(--verde);background:#f0fdf4;}
+  .fb{display:none;margin-top:10px;border-radius:10px;padding:12px;font-size:.92em;}
+  .fb.show{display:block;}
+  .fb.ok{background:#dcfce7;border:1px solid var(--verde);}
+  .fb.no{background:#fee2e2;border:1px solid var(--coral);}
+  .fb.mod{background:#fef9c3;border:1px solid var(--ambar);}
+  .fb .fbt{font-weight:800;margin-bottom:5px;}
+  .fb .erradas{margin-top:8px;border-top:1px dashed #cbd5e1;padding-top:8px;}
+  .fb .erradas p{margin:3px 0;}
+  .barra-baixo{position:sticky;bottom:0;background:var(--branco);border-top:2px solid var(--coral);padding:12px;margin:0 -16px -16px;text-align:center;}
+  .aviso-faltam{display:none;color:var(--coral);font-weight:700;margin-bottom:8px;font-size:.9em;}
+  .btn-enviar{background:var(--cinza);color:#fff;border:none;border-radius:10px;padding:13px 30px;font-size:1.05em;font-weight:800;cursor:not-allowed;}
+  .btn-enviar.ativo{background:var(--coral);cursor:pointer;}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center;padding:16px;}
+  .overlay.show{display:flex;}
+  .modal{background:#fff;border-radius:18px;padding:28px;max-width:420px;text-align:center;}
+  .modal .em{font-size:3em;}
+  .modal h2{color:var(--azul);margin:8px 0;}
+  .modal .nota{font-size:2em;font-weight:900;color:var(--azul2);margin:8px 0;}
+  .modal .cod{background:#eef2ff;border:2px dashed var(--azul2);border-radius:10px;padding:12px;font-family:monospace;font-size:1.3em;font-weight:800;color:var(--azul);letter-spacing:2px;margin:12px 0;}
+  .modal .instru-cod{font-size:.85em;color:var(--tinta2);}
+  .modal button{background:var(--azul2);color:#fff;border:none;border-radius:10px;padding:11px 22px;font-weight:800;cursor:pointer;margin-top:10px;}
+  .barra-res{display:none;position:sticky;top:8px;background:var(--azul);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:16px;z-index:30;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .barra-res.show{display:flex;}
+  .barra-res .st.bloq{color:#fecaca;}.barra-res .st.lib{color:#bbf7d0;}
+  .trava{display:none;background:#fef2f2;border:2px solid var(--coral);border-radius:12px;padding:18px;text-align:center;margin-bottom:16px;}
+  .trava.show{display:block;}
+  .trava input{padding:10px;border:2px solid var(--azul2);border-radius:8px;font-size:1em;text-align:center;width:200px;text-transform:uppercase;font-family:monospace;}
+  .trava button{background:var(--coral);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:800;cursor:pointer;margin-top:10px;}
+  .trava .err{color:var(--coral);font-size:.85em;margin-top:8px;display:none;}
+  @media(max-width:600px){.topo h1{font-size:1.3em;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topo">
+    <h1>⚔️ Simulado Final — Laboratório da Língua</h1>
+    <div class="sub">Português · 7º ano · 28 questões · Prova de 25/06</div>
+  </div>
+  <div class="instr">
+    ⚔️ <b>Faça como se fosse o dia da prova.</b> São <b>28 questões</b> embaralhadas em vários formatos (múltipla escolha, V/F, somatório e discursivas). Responda <b>todas</b>; depois de enviar, <b>não dá para mudar</b>. O gabarito comentado só aparece com o <b>código de liberação</b> (formato <b>SIM-XX-YY</b>), que deve ser mostrado a um adulto.
+  </div>
+  <div class="painel">
+    <div class="salvo" id="salvoInfo">💾 Suas respostas são salvas automaticamente.</div>
+    <div>
+      <button class="b-exp" onclick="exportar()">📥 Exportar</button>
+      <button class="b-imp" onclick="document.getElementById('arq').click()">📤 Importar</button>
+      <button class="b-zerar" onclick="zerar()">🗑️ Zerar</button>
+      <input type="file" id="arq" accept=".json" style="display:none" onchange="importar(event)">
+    </div>
+  </div>
+  <div class="barra-res" id="barraRes">
+    <span id="brNota">📝 0/28</span>
+    <span class="st bloq" id="brStatus">🔒 Gabarito bloqueado</span>
+    <span id="brCod" style="font-family:monospace;font-weight:800;"></span>
+  </div>
+  <div class="trava" id="trava">
+    🔒 <b>Gabarito bloqueado.</b><br>Mostre o código de liberação a um adulto. Quando ele autorizar, digite o código:<br><br>
+    <input type="text" id="inputCod" placeholder="SIM-XX-YY"><br>
+    <button onclick="verificarCodigo()">🔓 Liberar gabarito</button>
+    <div class="err" id="codErr">❌ Código incorreto. Peça ao adulto o código correto.</div>
+  </div>
+  <div class="prog" id="progBox">
+    <div class="lab"><span id="progTxt">0 de 28 respondidas</span><span id="progPct">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+  <div id="quizArea"></div>
+  <div class="barra-baixo" id="barraBaixo">
+    <div class="aviso-faltam" id="avisoFaltam"></div>
+    <button class="btn-enviar" id="btnEnviar" onclick="tentarEnviar()">📨 Enviar simulado</button>
+  </div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="em" id="mEm">⚔️</div>
+    <h2 id="mTit"></h2>
+    <div class="nota" id="mNota"></div>
+    <div id="mMsg" style="font-size:.9em;color:var(--tinta2)"></div>
+    <div class="cod" id="mCod"></div>
+    <div class="instru-cod">📌 Mostre este código a um responsável para liberar o gabarito comentado.</div>
+    <button onclick="fechar()">Entendi, ver gabarito</button>
+  </div>
+</div>
+<script>
+const CHAVE='port7_25jun_simulado_v1';
+const QUIZ=[
+ // 1
+ {tipo:'mc',q:"Em <span class='q-frase'>\"Naquela manhã, parecia inquieto o garoto novo.\"</span>, o predicado é:",
+  opts:["nominal","verbal","verbonominal","inexistente"],correta:0,
+  explicacao:"'Parecer' é verbo de ligação e 'inquieto' é o predicativo do sujeito ('o garoto novo'). Logo, predicado <b>nominal</b> (em ordem inversa).",
+  erradas:{1:"Não há verbo de ação; 'parecer' só liga o sujeito a uma característica.",2:"Verbonominal precisa de um verbo de ação além da característica; aqui não há ação.",3:"O sujeito existe ('o garoto novo'), só está no fim."}},
+ // 2
+ {tipo:'mc',q:"Assinale a palavra que é um <b>estrangeirismo</b> (ainda não aportuguesado):",
+  opts:["futebol","abajur","feedback","chique"],correta:2,
+  explicacao:"'Feedback' continua na forma inglesa, sem adaptação: é estrangeirismo. As outras já foram aportuguesadas.",
+  erradas:{0:"'Futebol' é o aportuguesamento de 'football'.",1:"'Abajur' é o aportuguesamento do francês 'abat-jour'.",3:"'Chique' é o aportuguesamento do francês 'chic'."}},
+ // 3 somatório
+ {tipo:'som',q:"Sobre <b>oração, sujeito e predicado</b>, some os valores das afirmativas <b>CORRETAS</b>:",
+  itens:[{val:1,txt:"Toda oração se organiza em torno de um verbo.",correto:true},
+         {val:2,txt:"O predicado é tudo o que se informa sobre o sujeito, incluindo o verbo.",correto:true},
+         {val:4,txt:"O predicado é apenas a parte que vem depois do verbo.",correto:false},
+         {val:8,txt:"Na ordem inversa, o sujeito pode aparecer no fim da oração.",correto:true},
+         {val:16,txt:"Uma frase sem verbo (frase nominal) também é uma oração.",correto:false}],
+  explicacao:"Corretas: 01 + 02 + 08 = <b>11</b>. A 04 está errada (o verbo faz parte do predicado) e a 16 também (sem verbo não há oração).",
+  erradas:{}},
+ // 4
+ {tipo:'mc',q:"Em <span class='q-frase'>\"As crianças brincavam no parque.\"</span>, o verbo 'brincar' é:",
+  opts:["transitivo direto","transitivo indireto","intransitivo","de ligação"],correta:2,
+  explicacao:"'Brincavam' tem sentido completo; 'no parque' é só informação extra (lugar). É verbo <b>intransitivo</b>.",
+  erradas:{0:"Não há objeto direto (sem preposição) completando o verbo.",1:"'No parque' é adjunto adverbial de lugar, não objeto indireto essencial.",3:"'Brincar' indica ação, não liga o sujeito a uma característica."}},
+ // 5
+ {tipo:'mc',q:"Complete corretamente: <span class='q-frase'>\"Termine a tarefa, ______ ficará sem recreio.\"</span>",
+  opts:["se não (separado)","senão (junto)","as duas formas estão corretas aqui","nenhuma das formas se aplica"],correta:1,
+  explicacao:"Sentido de 'caso contrário' (não cabe 'caso não') → <b>senão</b>, junto.",
+  erradas:{0:"'Se não' (separado) só caberia se pudéssemos trocar por 'caso não'.",2:"Só uma forma está correta aqui: 'senão' (caso contrário).",3:"Uma das formas é correta: 'senão'."}},
+ // 6
+ {tipo:'mc',q:"Em qual frase o predicado é <b>verbonominal</b> (dois núcleos)?",
+  opts:["O atleta chegou exausto à linha de chegada.","O atleta chegou à linha de chegada.","O atleta estava exausto.","O atleta corria todos os dias."],correta:0,
+  explicacao:"'Chegou exausto': verbo de ação ('chegou') + característica do sujeito ('exausto'). Dois núcleos = <b>verbonominal</b>.",
+  erradas:{1:"Só o verbo de ação 'chegou', sem característica → predicado verbal.",2:"'Estava exausto': verbo de ligação + predicativo → predicado nominal.",3:"'Corria' é só ação, sem característica → predicado verbal."}},
+ // 7 vf
+ {tipo:'vf',q:"Sobre <b>predicado nominal</b>, analise:",
+  afirmacoes:["<b>I.</b> O predicativo do sujeito é a característica do sujeito que aparece no predicado.","<b>II.</b> Em 'A menina de tranças surpreendeu todos', há predicado nominal.","<b>III.</b> 'Ser, estar, parecer, ficar' podem ser verbos de ligação.","<b>IV.</b> O verbo de ligação só é de ligação se ligar a uma característica do sujeito."],
+  opts:["Apenas II está errada.","Apenas I está errada.","Todas estão corretas.","Apenas II e III estão erradas."],correta:0,
+  explicacao:"<b>II é FALSA</b>: as características ('de tranças') estão dentro do sujeito, não no predicado; o predicado é verbal ('surpreendeu todos'). I, III e IV estão corretas.",
+  erradas:{1:"I está correta (define o predicativo). A errada é a II.",2:"A II está errada — não há predicativo no predicado dessa frase.",3:"III está correta (são verbos de ligação). Só a II está errada."}},
+ // 8
+ {tipo:'mc',q:"Em <span class='q-frase'>\"O técnico confia nos jogadores.\"</span>, o verbo 'confiar' é:",
+  opts:["intransitivo","transitivo direto","transitivo indireto","de ligação"],correta:2,
+  explicacao:"'Confia <b>em</b> alguém' — o complemento vem com preposição ('nos jogadores' = em + os). Verbo <b>transitivo indireto</b>.",
+  erradas:{0:"O verbo precisa de complemento ('confiar em quem?'), então não é intransitivo.",1:"O complemento vem com preposição, então não é direto.",3:"'Confiar' indica ação, não liga a uma característica."}},
+ // 9
+ {tipo:'mc',q:"Qual frase apresenta <b>estrangeirismo</b> usado de forma adequada à norma-padrão (texto formal)?",
+  opts:["Fiz o download do arquivo ontem.","Fiz o <i>download</i> do arquivo ontem.","Fiz o DOWNLOAD do arquivo ontem.","Fiz o downloud do arquivo ontem."],correta:1,
+  explicacao:"Em texto formal, o estrangeirismo deve vir em <b>itálico</b> (ou entre aspas): <i>download</i>.",
+  erradas:{0:"Sem marcação (itálico/aspas), na norma-padrão é tratado como desvio.",2:"Maiúsculas não são a forma adequada de marcar estrangeirismo.",3:"'Downloud' está com a grafia errada."}},
+ // 10
+ {tipo:'mc',q:"Em <span class='q-frase'>\"Entregaram o prêmio ao vencedor.\"</span>, a transitividade do verbo 'entregar' é:",
+  opts:["intransitivo","transitivo direto","transitivo indireto","bitransitivo"],correta:3,
+  explicacao:"Dois complementos: 'o prêmio' (direto, sem preposição) e 'ao vencedor' (indireto, com preposição) → <b>bitransitivo</b>.",
+  erradas:{0:"Há dois complementos essenciais; não é intransitivo.",1:"Há também o objeto indireto 'ao vencedor'.",2:"Há também o objeto direto 'o prêmio'."}},
+ // 11
+ {tipo:'mc',q:"Assinale a frase com <b>concordância correta</b>:",
+  opts:["Faltou dois alunos à reunião.","O diretor e a coordenadora avisou os pais.","Chegaram cedo os convidados.","Tu e eu fez um bom trabalho."],correta:2,
+  explicacao:"'Chegaram cedo os convidados': sujeito 'os convidados' (plural) com verbo no plural, em ordem inversa. Correta.",
+  erradas:{0:"Sujeito 'dois alunos' (plural) pede 'Faltaram'.",1:"Sujeito composto pede plural: 'avisaram'.",3:"'Tu e eu' equivale a 'nós' → 'fizemos'."}},
+ // 12 vf
+ {tipo:'vf',q:"Sobre <b>'senão' e 'se não'</b>, analise:",
+  afirmacoes:["<b>I.</b> 'Se não' (separado) pode ser trocado por 'caso não'.","<b>II.</b> 'Senão' pode significar 'a não ser' ou 'com exceção de'.","<b>III.</b> 'Senão' pode ser um substantivo que significa 'defeito'.","<b>IV.</b> 'Se não' significa 'caso contrário'."],
+  opts:["Apenas IV está errada.","Apenas I está errada.","Todas estão corretas.","Apenas III e IV estão erradas."],correta:0,
+  explicacao:"<b>IV é FALSA</b>: 'caso contrário' é sentido de <b>'senão'</b> (junto), não de 'se não'. I, II e III estão corretas.",
+  erradas:{1:"I está correta — é o teste do 'se não'. A errada é a IV.",2:"A IV está errada — 'caso contrário' é 'senão' (junto).",3:"III está correta ('senão' = defeito). Só a IV está errada."}},
+ // 13
+ {tipo:'mc',q:"Em <span class='q-frase'>\"O verão chegou.\"</span> e <span class='q-frase'>\"O verão trouxe muito calor.\"</span>, os verbos são, respectivamente:",
+  opts:["intransitivo / transitivo direto","transitivo direto / intransitivo","de ligação / intransitivo","intransitivo / de ligação"],correta:0,
+  explicacao:"'Chegou' tem sentido completo (intransitivo). 'Trouxe muito calor' pede objeto sem preposição ('muito calor') → transitivo direto.",
+  erradas:{1:"Está invertido: 'chegou' é intransitivo; 'trouxe' é transitivo direto.",2:"'Chegou' não é verbo de ligação (não liga a característica).",3:"'Trouxe' indica ação com objeto, não é verbo de ligação."}},
+ // 14
+ {tipo:'mc',q:"Em <span class='q-frase'>\"Procuram-se vendedores experientes.\"</span>, o predicado é verbal porque:",
+  opts:["o verbo 'procurar' indica ação e tem complemento.","há um verbo de ligação ligando a uma característica.","não existe verbo na frase.","o sujeito é inexistente."],correta:0,
+  explicacao:"'Procurar' é verbo de ação (núcleo verbal). O predicado é verbal. (O sujeito é 'vendedores experientes', com o 'se' apassivador.)",
+  erradas:{1:"Não há verbo de ligação; 'procurar' é ação.",2:"Há o verbo 'procuram'.",3:"O sujeito existe: 'vendedores experientes'."}},
+ // 15 disc
+ {tipo:'disc',q:"Explique a diferença entre <b>verbo intransitivo</b> e <b>verbo transitivo</b>. Dê um exemplo de cada, em frases que você mesma criar.",
+  modelo:"<b>Verbo intransitivo</b> é aquele cuja ação NÃO precisa de complemento — o verbo tem sentido completo sozinho. Ex.: 'O bebê dormiu.' / 'As folhas caíram.'<br><br><b>Verbo transitivo</b> é aquele cuja ação precisa de um complemento (objeto) para ter sentido completo. Ele pode ser direto (sem preposição: 'Comprei um livro.') ou indireto (com preposição: 'Gosto de música.').<br><br>👉 Resumo: intransitivo = se basta sozinho; transitivo = pede complemento."},
+ // 16
+ {tipo:'mc',q:"Em <span class='q-frase'>\"Os alunos permaneceram em silêncio.\"</span>, 'permanecer' é:",
+  opts:["verbo de ligação (predicado nominal)","verbo intransitivo (predicado verbal)","verbo transitivo direto","verbo bitransitivo"],correta:0,
+  explicacao:"Aqui 'permanecer' liga o sujeito ('os alunos') a um estado/característica ('em silêncio'), funcionando como verbo de ligação → predicado <b>nominal</b>.",
+  erradas:{1:"Não é apenas ação; ele introduz uma característica/estado do sujeito.",2:"Não há objeto direto.",3:"Não há dois objetos."}},
+ // 17
+ {tipo:'mc',q:"Qual destes é um <b>correspondente em português</b> adequado para o estrangeirismo <i>'delivery'</i>?",
+  opts:["entrega em domicílio","arquivo digital","autosserviço","retorno"],correta:0,
+  explicacao:"'Delivery' = <b>entrega em domicílio</b>. ",
+  erradas:{1:"'Arquivo digital' não tem relação com 'delivery'.",2:"'Autosserviço' corresponde a 'self-service'.",3:"'Retorno' corresponde a 'feedback'."}},
+ // 18 vf
+ {tipo:'vf',q:"Sobre <b>transitividade verbal</b>, analise:",
+  afirmacoes:["<b>I.</b> O verbo transitivo direto liga-se ao objeto sem preposição.","<b>II.</b> O verbo transitivo indireto liga-se ao objeto com preposição.","<b>III.</b> O verbo intransitivo precisa sempre de um objeto.","<b>IV.</b> O mesmo verbo pode mudar de transitividade conforme o contexto."],
+  opts:["Apenas III está errada.","Apenas IV está errada.","Apenas I e III estão erradas.","Todas estão corretas."],correta:0,
+  explicacao:"<b>III é FALSA</b>: o intransitivo NÃO precisa de objeto (tem sentido completo sozinho). I, II e IV estão corretas.",
+  erradas:{1:"IV está correta — a transitividade muda mesmo com o contexto. A errada é a III.",2:"I está correta (direto = sem preposição). A única errada é a III.",3:"Nem todas — a III está errada (intransitivo não pede objeto)."}},
+ // 19
+ {tipo:'mc',q:"Em <span class='q-frase'>\"A notícia era ótima!\"</span>, o predicado classifica-se como:",
+  opts:["verbal","nominal","verbonominal","sem predicado"],correta:1,
+  explicacao:"'Era' é verbo de ligação e 'ótima' é o predicativo do sujeito ('a notícia'). Predicado <b>nominal</b>.",
+  erradas:{0:"Não há verbo de ação; 'ser' aqui só liga a uma característica.",2:"Não há verbo de ação além da ligação.",3:"Toda oração tem predicado; este é nominal."}},
+ // 20
+ {tipo:'mc',q:"Reescreva em <b>ordem direta</b>: <span class='q-frase'>\"Estão maduras as frutas.\"</span>",
+  opts:["As frutas estão maduras.","Estão as frutas maduras.","Maduras as frutas estão.","As maduras estão frutas."],correta:0,
+  explicacao:"Ordem direta = sujeito + predicado: <b>'As frutas estão maduras.'</b>",
+  erradas:{1:"Continua em ordem inversa (verbo antes do sujeito).",2:"Continua invertida, com o predicativo no início.",3:"A frase fica sem sentido."}},
+ // 21
+ {tipo:'mc',q:"Em <span class='q-frase'>\"Precisa-se de bons profissionais.\"</span>, o verbo 'precisar' é:",
+  opts:["transitivo direto","transitivo indireto","intransitivo","de ligação"],correta:1,
+  explicacao:"'Precisar <b>de</b> algo' — o complemento vem com preposição ('de bons profissionais'). Verbo <b>transitivo indireto</b>.",
+  erradas:{0:"O complemento vem com preposição 'de', então não é direto.",2:"O verbo pede complemento ('precisar de quê?'), não é intransitivo.",3:"'Precisar' indica necessidade/ação, não liga a característica."}},
+ // 22 som
+ {tipo:'som',q:"Sobre <b>predicado verbal e nominal</b>, some os valores das afirmativas <b>CORRETAS</b>:",
+  itens:[{val:1,txt:"O predicado verbal tem como núcleo um verbo de ação.",correto:true},
+         {val:2,txt:"O predicado nominal = verbo de ligação + predicativo do sujeito.",correto:true},
+         {val:4,txt:"Todo verbo 'estar' é sempre verbo de ligação.",correto:false},
+         {val:8,txt:"O predicativo do sujeito indica uma característica do sujeito.",correto:true},
+         {val:16,txt:"O verbo de ação nunca precisa de complemento.",correto:false}],
+  explicacao:"Corretas: 01 + 02 + 08 = <b>11</b>. A 04 está errada ('estar' pode indicar lugar = ação) e a 16 também (verbos transitivos precisam de complemento).",
+  erradas:{}},
+ // 23
+ {tipo:'mc',q:"Assinale a frase em que 'se não' / 'senão' está usado <b>CORRETAMENTE</b>:",
+  opts:["Avise o professor, se não ele vai cobrar a tarefa.","Não fazia outra coisa se não reclamar.","Se não chover, vamos à praia.","Havia um se não no contrato."],correta:2,
+  explicacao:"'Se não chover' = 'caso não chover' (condição negativa) → separado, correto.",
+  erradas:{0:"Aqui o sentido é 'caso contrário' → deveria ser 'senão' (junto).",1:"Sentido de 'a não ser' → deveria ser 'senão' (junto).",2:"",3:"Como substantivo (defeito), o correto é 'senão' (junto): 'Havia um senão no contrato.'"}},
+ // 24
+ {tipo:'mc',q:"Em <span class='q-frase'>\"O menino ignorou a ofensa.\"</span>, 'ignorar' é transitivo direto porque:",
+  opts:["o objeto 'a ofensa' vem sem preposição.","o objeto vem com preposição.","o verbo não tem complemento.","o verbo liga a uma característica."],correta:0,
+  explicacao:"'Ignorou a ofensa' — o objeto vem <b>sem preposição</b> (ignorou o quê? a ofensa). Por isso, transitivo direto.",
+  erradas:{1:"Não há preposição entre 'ignorou' e 'a ofensa'.",2:"Há o complemento 'a ofensa'.",3:"'Ignorar' indica ação, não liga a uma característica."}},
+ // 25
+ {tipo:'mc',q:"Em <span class='q-frase'>\"O hotel virou catacumba.\"</span> (Mackenzie-SP), o predicado é:",
+  opts:["nominal","verbal","verbonominal","inexistente"],correta:0,
+  explicacao:"'Virar' aqui é verbo de ligação (= tornar-se) e 'catacumba' é o predicativo do sujeito ('o hotel'). Predicado <b>nominal</b>.",
+  erradas:{1:"'Virar' não indica ação física aqui, e sim mudança de estado (ligação).",2:"Não há verbo de ação além da ligação.",3:"O sujeito existe ('o hotel')."}},
+ // 26
+ {tipo:'mc',q:"Considere: <span class='q-frase'>I. \"Paulo está adoentado.\"<br>II. \"Paulo está no hospital.\"</span> (Unimep-SP). É correto afirmar que:",
+  opts:["o predicado é nominal em I e II.","o predicado é verbal em I e II.","o predicado é nominal em I e verbal em II.","o predicado é verbal em I e nominal em II."],correta:2,
+  explicacao:"Em I, 'estar' liga a uma característica ('adoentado') → nominal. Em II, 'estar' indica lugar → verbal.",
+  erradas:{0:"Em II 'estar' indica lugar, não característica → verbal.",1:"Em I 'estar' liga a uma característica → nominal.",3:"Está invertido: I é nominal e II é verbal."}},
+ // 27
+ {tipo:'mc',q:"Assinale a alternativa em que o termo destacado <b>NÃO</b> faz parte do predicado:",
+  opts:["<b>O filme</b> começou com uma cena emocionante.","O menino chutou <b>a bola</b> para o gol.","Ninguém bateu <b>o recorde</b> da prova.","A torcida comemorou <b>muito</b> o título."],correta:0,
+  explicacao:"'O filme' é o <b>sujeito</b> da oração, não faz parte do predicado. Nas demais, os termos destacados estão dentro do predicado.",
+  erradas:{1:"'A bola' é objeto direto → faz parte do predicado.",2:"'O recorde' é objeto direto → faz parte do predicado.",3:"'Muito' é adjunto adverbial dentro do predicado."}},
+ // 28 disc
+ {tipo:'disc',q:"Leia: <span class='q-frase'>\"A professora corrigiu as provas e entregou os resultados aos alunos.\"</span> Analise a transitividade dos dois verbos ('corrigir' e 'entregar') e explique sua resposta.",
+  modelo:"<b>Corrigiu as provas</b>: o verbo 'corrigir' pede um objeto sem preposição ('as provas' = corrigiu o quê?). É <b>transitivo direto</b>.<br><br><b>Entregou os resultados aos alunos</b>: o verbo 'entregar' tem dois objetos — 'os resultados' (sem preposição = objeto direto) e 'aos alunos' (com preposição = objeto indireto). É <b>bitransitivo</b> (transitivo direto e indireto).<br><br>👉 Os dois são verbos de ação, então os predicados são verbais."}
+];
+
+let respostas=new Array(QUIZ.length).fill(null);
+let enviado=false, codigoLiberado=false, codigoGerado='';
+
+function carregar(){const s=JSON.parse(localStorage.getItem(CHAVE)||'null');if(s){respostas=s.respostas||respostas;enviado=s.enviado||false;codigoLiberado=s.codigoLiberado||false;codigoGerado=s.codigoGerado||'';if(s.ts)document.getElementById('salvoInfo').textContent='💾 Salvo · último: '+s.ts;}}
+function salvar(){const o={respostas,enviado,codigoLiberado,codigoGerado,ts:new Date().toLocaleString('pt-BR')};localStorage.setItem(CHAVE,JSON.stringify(o));document.getElementById('salvoInfo').textContent='💾 Salvo · último: '+o.ts;}
+
+function init(){
+  let html='';const L=['A','B','C','D'];
+  QUIZ.forEach((q,i)=>{
+    const lbl=q.tipo==='mc'?'🔵 MÚLTIPLA ESCOLHA':q.tipo==='vf'?'🟣 V/F COM ROMANOS':q.tipo==='som'?'🔴 SOMATÓRIO':'🟡 DISCURSIVA';
+    const cls=q.tipo==='mc'?'b-mc':q.tipo==='vf'?'b-vf':q.tipo==='som'?'b-som':'b-disc';
+    html+=`<div class="q-card" id="qc${i}"><div class="q-head"><div class="q-num">${i+1}</div><span class="q-badge ${cls}">${lbl}</span></div><div class="q-texto">${q.q}</div>`;
+    if(q.tipo==='vf'&&q.afirmacoes){html+=`<div class="q-afirm">${q.afirmacoes.map(a=>`<div>${a}</div>`).join('')}</div>`;}
+    if(q.tipo==='mc'||q.tipo==='vf'){html+=`<div class="opcoes">`;q.opts.forEach((o,j)=>{html+=`<div class="opcao" id="o${i}_${j}" onclick="selecionar(${i},${j})"><span class="opcao-letra">${L[j]}</span><span>${o}</span></div>`;});html+=`</div>`;}
+    else if(q.tipo==='som'){html+=`<div class="som-itens">`;q.itens.forEach((it,j)=>{html+=`<div class="som-item" id="s${i}_${j}" onclick="toggleSom(${i},${j})"><span class="som-val">${String(it.val).padStart(2,'0')}</span><span>${it.txt}</span></div>`;});html+=`</div><div class="som-soma" id="soma${i}">Soma marcada: 00</div><div style="font-size:.8em;color:var(--tinta2);margin-top:4px;">Marque as afirmativas corretas. (Para "responder", selecione pelo menos uma — se achar que nenhuma está certa, a resposta é 00, mas selecione mentalmente.)</div>`;}
+    else{html+=`<textarea class="disc" id="d${i}" placeholder="Escreva sua resposta com suas próprias palavras..." oninput="atualizarDisc(${i})"></textarea>`;}
+    html+=`<div class="fb" id="fb${i}"></div></div>`;
+  });
+  document.getElementById('quizArea').innerHTML=html;
+  // restaurar
+  respostas.forEach((r,i)=>{
+    if(r===null)return;
+    const t=QUIZ[i].tipo;
+    if(t==='disc'){const d=document.getElementById('d'+i);if(d){d.value=r;if((r||'').trim().length>=15)d.classList.add('ok');document.getElementById('qc'+i).classList.add('respondida');}}
+    else if(t==='som'){(r||[]).forEach(j=>{const el=document.getElementById('s'+i+'_'+j);if(el)el.classList.add('sel');});atualizarSoma(i);if((r||[]).length>0)document.getElementById('qc'+i).classList.add('respondida');}
+    else{const o=document.getElementById('o'+i+'_'+r);if(o){o.classList.add('sel');document.getElementById('qc'+i).classList.add('respondida');}}
+  });
+  atualizarProgresso();
+  if(enviado) reenviarVisual();
+}
+function selecionar(i,j){if(enviado)return;for(let k=0;k<QUIZ[i].opts.length;k++)document.getElementById('o'+i+'_'+k).classList.remove('sel');document.getElementById('o'+i+'_'+j).classList.add('sel');respostas[i]=j;document.getElementById('qc'+i).classList.add('respondida');atualizarProgresso();salvar();}
+function toggleSom(i,j){if(enviado)return;const el=document.getElementById('s'+i+'_'+j);el.classList.toggle('sel');let arr=Array.isArray(respostas[i])?respostas[i]:[];if(el.classList.contains('sel')){if(!arr.includes(j))arr.push(j);}else{arr=arr.filter(x=>x!==j);}respostas[i]=arr;atualizarSoma(i);if(arr.length>0)document.getElementById('qc'+i).classList.add('respondida');else document.getElementById('qc'+i).classList.remove('respondida');atualizarProgresso();salvar();}
+function atualizarSoma(i){const arr=Array.isArray(respostas[i])?respostas[i]:[];let s=0;arr.forEach(j=>s+=QUIZ[i].itens[j].val);document.getElementById('soma'+i).textContent='Soma marcada: '+String(s).padStart(2,'0');}
+function atualizarDisc(i){if(enviado)return;const c=document.getElementById('d'+i);const v=c.value.trim();if(v.length>=15){c.classList.add('ok');respostas[i]=c.value;document.getElementById('qc'+i).classList.add('respondida');}else{c.classList.remove('ok');respostas[i]=v.length>0?'__curto__'+v:null;if(v.length===0)respostas[i]=null;document.getElementById('qc'+i).classList.remove('respondida');}atualizarProgresso();salvar();}
+function respondidaValida(i){const r=respostas[i];const t=QUIZ[i].tipo;if(t==='disc')return typeof r==='string'&&r.trim().length>=15;if(t==='som')return Array.isArray(r)&&r.length>0;return r!==null;}
+function atualizarProgresso(){const n=QUIZ.filter((_,i)=>respondidaValida(i)).length;const pct=Math.round(n/QUIZ.length*100);document.getElementById('progTxt').textContent=n+' de '+QUIZ.length+' respondidas';document.getElementById('progPct').textContent=pct+'%';document.getElementById('progFill').style.width=pct+'%';const b=document.getElementById('btnEnviar');if(n===QUIZ.length)b.classList.add('ativo');else b.classList.remove('ativo');}
+function corrigirSom(i){const arr=Array.isArray(respostas[i])?respostas[i]:[];let s=0;arr.forEach(j=>s+=QUIZ[i].itens[j].val);let correto=0;QUIZ[i].itens.forEach(it=>{if(it.correto)correto+=it.val;});return s===correto;}
+function tentarEnviar(){
+  if(enviado)return;
+  const faltam=[];QUIZ.forEach((_,i)=>{if(!respondidaValida(i))faltam.push(i+1);});
+  if(faltam.length){const a=document.getElementById('avisoFaltam');a.textContent='⚠ Faltam (ou incompletas): '+faltam.join(', ');a.style.display='block';const c=document.getElementById('qc'+(faltam[0]-1));c.classList.add('faltando');setTimeout(()=>c.classList.remove('faltando'),900);c.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  enviado=true;
+  let acertos=0;
+  respostas.forEach((r,i)=>{const t=QUIZ[i].tipo;if(t==='disc')acertos++;else if(t==='som'){if(corrigirSom(i))acertos++;}else if(r===QUIZ[i].correta)acertos++;});
+  const L='ABCDEFGHJKLMNPQRSTUVWXYZ';
+  codigoGerado='SIM-'+String(acertos).padStart(2,'0')+'-'+L[Math.floor(Math.random()*L.length)]+L[Math.floor(Math.random()*L.length)];
+  const pct=Math.round(acertos/QUIZ.length*100);
+  let em,tit,msg;
+  if(pct>=85){em='🏆';tit='Cientista das palavras!';msg='Você dominou todos os experimentos. Pode encarar a prova com tranquilidade!';}
+  else if(pct>=65){em='👏';tit='Muito bom!';msg='Revise os pontos que errou e estará pronta para a prova.';}
+  else if(pct>=45){em='📚';tit='Quase lá';msg='Volte ao Resumo e à Leitura Guiada nos tópicos com mais erros.';}
+  else{em='💪';tit='Bora revisar!';msg='Reveja o Resumo com calma e refaça o simulado. Você consegue!';}
+  document.getElementById('mEm').textContent=em;document.getElementById('mTit').textContent=tit;
+  document.getElementById('mNota').textContent=acertos+'/'+QUIZ.length;
+  document.getElementById('mMsg').textContent=msg+' (As 2 discursivas precisam ser conferidas por um adulto.)';
+  document.getElementById('mCod').textContent=codigoGerado;
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('brNota').textContent='📝 '+acertos+'/'+QUIZ.length;
+  document.getElementById('brCod').textContent=codigoGerado;
+  document.getElementById('barraRes').classList.add('show');
+  document.getElementById('progBox').style.display='none';
+  document.getElementById('barraBaixo').style.display='none';
+  document.querySelectorAll('.disc').forEach(c=>c.disabled=true);
+  salvar();
+}
+function reenviarVisual(){
+  let acertos=0;respostas.forEach((r,i)=>{const t=QUIZ[i].tipo;if(t==='disc')acertos++;else if(t==='som'){if(corrigirSom(i))acertos++;}else if(r===QUIZ[i].correta)acertos++;});
+  document.getElementById('brNota').textContent='📝 '+acertos+'/'+QUIZ.length;document.getElementById('brCod').textContent=codigoGerado;
+  document.getElementById('barraRes').classList.add('show');document.getElementById('progBox').style.display='none';document.getElementById('barraBaixo').style.display='none';
+  document.querySelectorAll('.disc').forEach(c=>c.disabled=true);
+  if(codigoLiberado)liberarGabarito();else document.getElementById('trava').classList.add('show');
+}
+function fechar(){document.getElementById('overlay').classList.remove('show');if(!codigoLiberado){document.getElementById('trava').classList.add('show');window.scrollTo({top:0,behavior:'smooth'});}}
+function verificarCodigo(){const v=document.getElementById('inputCod').value.trim().toUpperCase();if(v===codigoGerado){codigoLiberado=true;document.getElementById('trava').classList.remove('show');liberarGabarito();salvar();}else{document.getElementById('codErr').style.display='block';}}
+function liberarGabarito(){
+  const st=document.getElementById('brStatus');st.textContent='✅ Gabarito liberado';st.classList.remove('bloq');st.classList.add('lib');
+  const L=['A','B','C','D'];
+  QUIZ.forEach((q,i)=>{
+    const fb=document.getElementById('fb'+i);fb.classList.add('show');
+    if(q.tipo==='disc'){fb.classList.add('mod');fb.innerHTML='<div class="fbt">📋 Resposta-modelo</div>'+q.modelo+'<div style="margin-top:8px;border-top:1px dashed #cbd5e1;padding-top:6px;font-size:.85em;font-style:italic;color:var(--tinta2)">💡 Conta como acerto se você abordou os pontos principais. Um adulto pode conferir.</div>';return;}
+    if(q.tipo==='som'){
+      let correto=0;q.itens.forEach(it=>{if(it.correto)correto+=it.val;});
+      q.itens.forEach((it,j)=>{if(it.correto)document.getElementById('s'+i+'_'+j).classList.add('gab-certa');});
+      const acertou=corrigirSom(i);
+      fb.classList.add(acertou?'ok':'no');
+      fb.innerHTML='<div class="fbt">'+(acertou?'✅ Você acertou!':'❌ Resposta incorreta')+'</div><div><b>Soma correta: '+String(correto).padStart(2,'0')+'</b>. '+q.explicacao+'</div>';
+      return;
+    }
+    const esc=respostas[i],acertou=esc===q.correta;
+    q.opts.forEach((_,j)=>{const o=document.getElementById('o'+i+'_'+j);if(j===q.correta)o.classList.add('gab-certa');if(j===esc&&!acertou)o.classList.add('errada-marc');});
+    if(acertou){fb.classList.add('ok');fb.innerHTML='<div class="fbt">✅ Você acertou!</div>'+q.explicacao;}
+    else{let e='';for(const[idx,m]of Object.entries(q.erradas)){if(m)e+='<p><b>'+L[idx]+')</b> '+m+'</p>';}fb.classList.add('no');fb.innerHTML='<div class="fbt">❌ Resposta incorreta</div><div><b style="color:var(--verde)">Correta: '+L[q.correta]+')</b> '+q.explicacao+'</div><div class="erradas"><b>Por que as outras estão erradas:</b>'+e+'</div>';}
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function exportar(){const b=new Blob([localStorage.getItem(CHAVE)||'{}'],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='simulado_portugues_progresso.json';a.click();}
+function importar(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{localStorage.setItem(CHAVE,ev.target.result);location.reload();}catch(_){alert('Arquivo inválido.');}};r.readAsText(f);}
+function zerar(){if(confirm('Apagar TODAS as respostas deste simulado? (Para outra criança usar)')){localStorage.removeItem(CHAVE);location.reload();}}
+carregar();init();
+</script>
+</body>
+</html>

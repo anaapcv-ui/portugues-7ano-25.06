@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔬 Leitura Guiada — Laboratório da Língua | Português 7º ano</title>
+<style>
+  :root{
+    --lab:#0d9488; --lab-esc:#0f766e; --lab-claro:#5eead4;
+    --lima:#65a30d; --lima-claro:#bef264;
+    --coral:#f43f5e; --coral-claro:#fda4af;
+    --ambar:#f59e0b; --ambar-claro:#fde68a;
+    --tinta:#134e4a; --tinta2:#3f6260; --papel:#f0fdfa; --branco:#ffffff;
+    --verde-ok:#16a34a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.6;padding:16px;}
+  .container{max-width:840px;margin:0 auto;}
+
+  .topo{background:linear-gradient(135deg,#0d9488,#0f766e 60%,#155e75);border-radius:18px;padding:30px 26px;color:#fff;text-align:center;box-shadow:0 8px 24px rgba(13,148,136,.3);margin-bottom:18px;position:relative;overflow:hidden;}
+  .topo::after{content:"🔬🧪⚗️";position:absolute;right:14px;top:8px;font-size:1.4em;opacity:.35;}
+  .topo h1{font-size:1.7em;margin-bottom:6px;}
+  .topo .sub{opacity:.95;font-size:1.02em;}
+  .topo .narr{margin-top:12px;font-style:italic;font-size:.95em;border-top:1px dashed rgba(255,255,255,.4);padding-top:10px;color:#d1fae5;}
+
+  /* PAINEL DE SALVAMENTO */
+  .painel{background:var(--branco);border:1.5px solid var(--lab-claro);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;}
+  .painel .salvo{font-size:.85em;color:var(--tinta2);}
+  .painel .botoes{display:flex;gap:6px;flex-wrap:wrap;}
+  .painel button{border:none;border-radius:8px;padding:7px 12px;font-size:.82em;font-weight:700;cursor:pointer;}
+  .b-exp{background:var(--lab);color:#fff;} .b-imp{background:var(--lima);color:#fff;} .b-zerar{background:var(--coral);color:#fff;}
+
+  /* BARRA PROGRESSO */
+  .barra-geral{background:var(--branco);border:1.5px solid var(--lab-claro);border-radius:12px;padding:12px 16px;margin-bottom:18px;}
+  .barra-geral .lab{font-size:.9em;font-weight:700;color:var(--lab-esc);margin-bottom:6px;display:flex;justify-content:space-between;}
+  .barra-track{height:14px;background:#d1fae5;border-radius:8px;overflow:hidden;}
+  .barra-fill{height:100%;background:linear-gradient(90deg,var(--lab),var(--lima));width:0;transition:width .4s;}
+
+  /* BLOCO */
+  .bloco{background:var(--branco);border:2px solid #cbd5d1;border-radius:16px;margin-bottom:18px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.05);}
+  .bloco.bloqueado{opacity:.55;}
+  .bloco-cab{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;}
+  .bloco-cab .nb{background:rgba(255,255,255,.25);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;}
+  .bloco-cab .tit{flex:1;font-weight:800;font-size:1.08em;}
+  .bloco-cab .estado{font-size:1.3em;}
+  .bloco-corpo{padding:20px;display:none;}
+  .bloco.aberto .bloco-corpo{display:block;}
+  .bloco-corpo h3{color:var(--lab-esc);margin:16px 0 8px;font-size:1.05em;}
+  .bloco-corpo p{margin-bottom:10px;}
+  .bloco-corpo .destaque{background:var(--ambar-claro);border-left:4px solid var(--ambar);padding:8px 12px;border-radius:6px;margin:10px 0;}
+  .bloco-corpo .exemplo{background:#ecfeff;border:1px solid var(--lab-claro);border-radius:8px;padding:8px 12px;margin:8px 0;font-style:italic;}
+  b,strong{color:var(--lab-esc);}
+
+  .pergunta{margin-top:16px;background:#f7fee7;border:1.5px solid var(--lima-claro);border-radius:10px;padding:12px 14px;}
+  .pergunta .pq{font-weight:700;color:var(--tinta);margin-bottom:8px;}
+  .pergunta textarea{width:100%;min-height:64px;border:1.5px solid #cbd5d1;border-radius:8px;padding:8px;font-family:inherit;font-size:.95em;resize:vertical;}
+  .pergunta textarea.ok{border-color:var(--verde-ok);background:#f0fdf4;}
+
+  .modelo{display:none;margin-top:10px;background:#ecfeff;border:1.5px solid var(--lab-claro);border-radius:8px;padding:10px 12px;font-size:.93em;}
+  .modelo.mostra{display:block;}
+  .modelo .mt{font-weight:800;color:var(--lab-esc);margin-bottom:4px;}
+
+  .acao-bloco{margin-top:16px;display:flex;flex-direction:column;gap:10px;}
+  .btn-conferir{background:var(--lab);color:#fff;border:none;border-radius:10px;padding:12px;font-size:1em;font-weight:800;cursor:pointer;opacity:.5;}
+  .btn-conferir.ativo{opacity:1;}
+  .autoaval{display:none;gap:8px;flex-wrap:wrap;}
+  .autoaval.mostra{display:flex;}
+  .autoaval span{font-weight:700;align-self:center;color:var(--tinta2);}
+  .autoaval button{border:2px solid;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:#fff;}
+  .btn-acertei{border-color:var(--verde-ok);color:var(--verde-ok);}
+  .btn-acertei.sel{background:var(--verde-ok);color:#fff;}
+  .btn-revisar{border-color:var(--ambar);color:#b45309;}
+  .btn-revisar.sel{background:var(--ambar);color:#fff;}
+
+  /* PEGADINHAS FINAL */
+  .final{background:#fff1f2;border:2.5px solid var(--coral);border-radius:16px;padding:22px;margin-bottom:18px;display:none;}
+  .final.mostra{display:block;}
+  .final h2{color:var(--coral);margin-bottom:12px;}
+  .final ol{margin-left:20px;}
+  .final li{margin-bottom:9px;}
+  .resumo-auto{background:var(--branco);border:2px solid var(--lab-claro);border-radius:16px;padding:20px;margin-bottom:18px;display:none;}
+  .resumo-auto.mostra{display:block;}
+  .resumo-auto h2{color:var(--lab-esc);margin-bottom:10px;}
+  .placar{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;}
+  .placar div{flex:1;min-width:120px;text-align:center;background:#ecfeff;border-radius:10px;padding:12px;}
+  .placar .n{font-size:1.8em;font-weight:900;color:var(--lab-esc);}
+  .rodape{text-align:center;color:var(--lab-esc);font-style:italic;padding:16px;}
+  @media(max-width:600px){.topo h1{font-size:1.3em;}}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="topo">
+    <h1>🔬 Leitura Guiada — Laboratório da Língua</h1>
+    <div class="sub">Português · 7º ano · Prova de 25/06</div>
+    <div class="narr">Bem-vindo(a), jovem aprendiz! Aqui cada frase entra no microscópio. Você vai analisar predicados, separar verbos de ligação dos verbos de ação e desvendar as palavras estrangeiras. Avance um bloco de cada vez — o próximo só destrava quando você completa o anterior. 🧪</div>
+  </div>
+
+  <div class="painel">
+    <div class="salvo" id="salvoInfo">💾 Progresso salvo automaticamente neste navegador.</div>
+    <div class="botoes">
+      <button class="b-exp" onclick="exportar()">📥 Exportar</button>
+      <button class="b-imp" onclick="document.getElementById('arq').click()">📤 Importar</button>
+      <button class="b-zerar" onclick="zerar()">🗑️ Zerar</button>
+      <input type="file" id="arq" accept=".json" style="display:none" onchange="importar(event)">
+    </div>
+  </div>
+
+  <div class="barra-geral">
+    <div class="lab"><span>🧭 Sua jornada no laboratório</span><span id="progTxt">0 de 8 blocos</span></div>
+    <div class="barra-track"><div class="barra-fill" id="progFill"></div></div>
+  </div>
+
+  <div id="blocos"></div>
+
+  <div class="final" id="boxPegadinhas">
+    <h2>⚠️ As 10 armadilhas mais comuns da prova</h2>
+    <ol>
+      <li><b>Sem verbo não existe oração.</b> "Que tarde linda!" não tem verbo — é frase nominal, não oração.</li>
+      <li><b>Predicado não é só "o que vem depois do verbo".</b> É tudo o que se informa sobre o sujeito; o próprio verbo faz parte do predicado.</li>
+      <li><b>Ordem inversa engana.</b> Em "Chegaram cansados os alunos", o sujeito ("os alunos") está no fim. Sempre pergunte ao verbo "quem?".</li>
+      <li><b>Verbo de ligação só existe se ligar o sujeito a uma característica.</b> "Paulo está doente" (ligação) ≠ "Paulo está no hospital" (ação/lugar).</li>
+      <li><b>Mesmo verbo, predicados diferentes.</b> "As meninas estão magoadas" (nominal) e "As meninas estão escrevendo" (verbal) usam "estar", mas são predicados diferentes.</li>
+      <li><b>Predicativo é a característica DO SUJEITO que está no predicado.</b> Características que estão dentro do sujeito (ex.: "A menina de óculos...") NÃO são predicativo.</li>
+      <li><b>Intransitivo x transitivo:</b> o verbo intransitivo tem sentido completo sozinho ("A raiva passa"); o transitivo precisa de complemento ("O menino ignorou a ofensa").</li>
+      <li><b>Transitivo indireto pede preposição</b> ("perdoou AO agressor"); o direto não ("perdoou a ofensa"); o bitransitivo tem os dois.</li>
+      <li><b>"Senão" (junto)</b> = caso contrário / mas / a não ser / defeito. <b>"Se não" (separado)</b> = "caso não" (dá para trocar por "caso não").</li>
+      <li><b>Estrangeirismo em prova formal</b> deve vir entre aspas ou em itálico — fora disso, muitos consideram desvio da norma-padrão.</li>
+    </ol>
+  </div>
+
+  <div class="resumo-auto" id="boxResumo">
+    <h2>📊 Sua autoavaliação</h2>
+    <p>Você terminou todos os blocos do laboratório! Veja como se saiu:</p>
+    <div class="placar">
+      <div><div class="n" id="plAcertei">0</div>Marquei "Acertei"</div>
+      <div><div class="n" id="plRevisar">0</div>Marquei "Preciso revisar"</div>
+    </div>
+    <p style="margin-top:12px" id="dicaFinal"></p>
+  </div>
+
+  <div class="rodape">🔬 Cada frase analisada é uma vitória. Boa sorte na prova, cientista das palavras!</div>
+</div>
+
+<script>
+const CHAVE='port7_25jun_leituraguiada_v1';
+
+const BLOCOS=[
+ {
+  titulo:"Oração, sujeito e predicado",
+  corpo:`<p>Toda vez que organizamos uma ideia em volta de um <b>verbo</b> (ou de uma locução verbal), nasce uma <b>oração</b>. O verbo é a peça mais importante: sem ele, não existe oração. Por isso, no laboratório, a primeira coisa que fazemos com qualquer frase é caçar o verbo.</p>
+  <p>A oração tem duas partes que se completam: o <b>sujeito</b> (o termo de quem o verbo fala) e o <b>predicado</b> (tudo o que se informa sobre esse sujeito). Cuidado com um erro comum: o predicado <b>não</b> é "só o que vem depois do verbo" — o próprio verbo já faz parte do predicado.</p>
+  <div class="exemplo">Esse valentão <b>tem muitos aliados</b>. → sujeito: "Esse valentão"; predicado: "tem muitos aliados".</div>
+  <div class="destaque">💡 Truque: para achar o sujeito, pergunte ao verbo "quem?" ou "o quê?". Quem tem muitos aliados? O valentão.</div>`,
+  perguntas:[
+   {q:"Com suas palavras, explique por que sem verbo não existe oração.",m:"Porque a oração se organiza em torno de um verbo. O verbo é a peça que dá a ação ou o estado e faz a frase ter estrutura de oração. Sem verbo, temos no máximo uma frase nominal (ex.: 'Que dia lindo!'), mas não uma oração."},
+   {q:"Na frase 'Os alunos resolveram o problema rapidamente', separe o sujeito e o predicado.",m:"Sujeito: 'Os alunos'. Predicado: 'resolveram o problema rapidamente' (tudo o que se informa sobre os alunos, incluindo o verbo 'resolveram')."},
+   {q:"Por que está errado dizer que 'o predicado é apenas o que vem depois do verbo'?",m:"Porque o verbo também faz parte do predicado. O predicado é toda a informação sobre o sujeito, e o verbo é justamente o centro dessa informação. Ele não fica 'de fora'."}
+  ]
+ },
+ {
+  titulo:"Ordem direta, ordem inversa e concordância",
+  corpo:`<p>O normal na nossa língua é a <b>ordem direta</b>: primeiro o sujeito, depois o predicado. Mas, para dar destaque ou criar um efeito, podemos inverter: é a <b>ordem inversa</b>.</p>
+  <div class="exemplo">Direta: "Esse valentão tem muitos aliados."<br>Inversa: "Tem muitos aliados esse valentão."</div>
+  <p>Na ordem inversa o sujeito pode aparecer lá no fim da frase. Por isso a dica de ouro é sempre <b>perguntar ao verbo "quem?"</b> em vez de chutar pelo que vem primeiro.</p>
+  <p>Outra peça-chave: o verbo <b>concorda com o sujeito</b> em número (singular/plural) e pessoa. "Eu resisto", "Nós resistimos", "Pedro e Mariana resistem". Se o sujeito é composto ("o pai e o diretor"), o verbo vai para o plural ("aguardavam").</p>`,
+  perguntas:[
+   {q:"Reescreva em ordem inversa: 'O dia está nublado.'",m:"'Está nublado o dia.' (O predicado vem antes do sujeito.)"},
+   {q:"Em 'Voltaram para casa mais cedo todos os alunos', qual é o sujeito e por que ele está em ordem inversa?",m:"O sujeito é 'todos os alunos' e está no fim da frase (ordem inversa). Perguntando ao verbo 'quem voltou?', a resposta é 'todos os alunos'. O predicado ('Voltaram para casa mais cedo') veio antes do sujeito."},
+   {q:"Corrija a concordância: 'O pai e o diretor aguardava uma explicação.'",m:"'O pai e o diretor aguardavam uma explicação.' O sujeito é composto (dois núcleos), então o verbo vai para o plural: 'aguardavam'."}
+  ]
+ },
+ {
+  titulo:"Os três tipos de predicado (panorama)",
+  corpo:`<p>Depois de achar o predicado, o próximo passo no laboratório é descobrir de que <b>tipo</b> ele é. Existem três:</p>
+  <p>🟢 <b>Predicado nominal</b> — o núcleo (a palavra mais importante) é um <b>nome</b> (geralmente um adjetivo que dá uma característica ao sujeito). Tem um verbo de ligação.</p>
+  <p>🔵 <b>Predicado verbal</b> — o núcleo é um <b>verbo de ação</b> (correr, perdoar, chegar...).</p>
+  <p>🟣 <b>Predicado verbonominal</b> — tem <b>dois núcleos</b>: um verbo de ação E um nome (característica). Ex.: "Os alunos chegaram cansados" (chegaram = ação; cansados = característica).</p>
+  <div class="destaque">💡 A pergunta-chave: "qual é a palavra que carrega a informação mais importante sobre o sujeito?". Se for uma característica (nome), tende a ser nominal; se for uma ação, verbal.</div>`,
+  perguntas:[
+   {q:"Quais são os três tipos de predicado? Diga o núcleo de cada um.",m:"Nominal (núcleo = um nome, geralmente adjetivo/característica), verbal (núcleo = um verbo de ação) e verbonominal (dois núcleos: um verbo de ação + um nome)."},
+   {q:"Em 'Os alunos chegaram cansados', por que o predicado é verbonominal?",m:"Porque tem dois núcleos: o verbo de ação 'chegaram' e o nome 'cansados', que é uma característica do sujeito 'os alunos'. Ação + característica = verbonominal."},
+   {q:"Que pergunta ajuda a descobrir o tipo de predicado?",m:"Perguntar qual é a palavra mais importante sobre o sujeito. Se a informação principal é uma característica (nome), o predicado tende a ser nominal; se é uma ação, é verbal; se tem as duas coisas, é verbonominal."}
+  ]
+ },
+ {
+  titulo:"Predicado nominal: verbo de ligação + predicativo",
+  corpo:`<p>O <b>predicado nominal</b> tem sim um verbo — mas esse verbo não é a palavra mais importante. Ele só serve de <b>ligação</b> entre o sujeito e uma característica dele. Essa característica que aparece no predicado chama-se <b>predicativo do sujeito</b>.</p>
+  <div class="exemplo">A prova <b>está</b> <u>difícil</u>. → "está" = verbo de ligação; "difícil" = predicativo do sujeito (o núcleo).</div>
+  <p>Fórmula: <b>predicado nominal = verbo de ligação + predicativo do sujeito</b>.</p>
+  <p>Os principais verbos de ligação são: <b>ser, estar, parecer, permanecer, andar, ficar, continuar, tornar-se, virar</b>. Mas atenção: eles só são de ligação <b>se introduzirem uma característica do sujeito</b>. "Paulo está doente" (ligação) é diferente de "Paulo está no hospital" (aqui "estar" indica lugar = ação).</p>
+  <div class="destaque">⚠️ O predicativo precisa estar NO PREDICADO. Em "A menina de óculos surpreendeu todos", as características estão dentro do sujeito — então NÃO há predicado nominal; o predicado é verbal.</div>`,
+  perguntas:[
+   {q:"Qual é a fórmula do predicado nominal?",m:"Predicado nominal = verbo de ligação + predicativo do sujeito."},
+   {q:"Em 'O congresso estava lotado', identifique o verbo de ligação e o predicativo do sujeito.",m:"Verbo de ligação: 'estava'. Predicativo do sujeito: 'lotado' (a característica do sujeito 'o congresso', e o núcleo do predicado)."},
+   {q:"Por que 'Paulo está no hospital' NÃO tem predicado nominal?",m:"Porque 'está' aqui não liga o sujeito a uma característica; indica lugar (onde Paulo está). Não há predicativo do sujeito, então é verbo de ação e o predicado é verbal."}
+  ]
+ },
+ {
+  titulo:"Predicado verbal e verbo intransitivo",
+  corpo:`<p>O <b>predicado verbal</b> tem como núcleo um <b>verbo de ação</b> — um verbo cheio de significado, que mostra algo que o sujeito faz ou que acontece.</p>
+  <p>Esses verbos de ação se dividem pela <b>transitividade</b> (se a ação "passa" ou não para um complemento). O primeiro tipo é o <b>verbo intransitivo</b>: a ação <b>não transita</b>, ou seja, não precisa de complemento. O verbo sozinho já dá sentido completo.</p>
+  <div class="exemplo">A raiva <b>passa</b>. / A vida <b>fica</b>. → ninguém pergunta "passa o quê?". O sentido já está completo.</div>
+  <div class="destaque">💡 Dica do prefixo: <b>in-</b> de intransitivo lembra "não" — a ação NÃO passa para um objeto. Podemos até acrescentar informações extras (lugar, tempo), mas elas não são essenciais.</div>`,
+  perguntas:[
+   {q:"O que é um verbo de ação?",m:"É um verbo cheio de significado, que mostra algo que o sujeito faz ou que acontece (ex.: correr, perdoar, chegar). Ele é o núcleo do predicado verbal."},
+   {q:"O que significa dizer que um verbo é intransitivo? Dê um exemplo.",m:"Significa que a ação não transita, ou seja, o verbo não precisa de complemento para ter sentido completo. Exemplo: 'A raiva passa' (não perguntamos 'passa o quê?')."},
+   {q:"Como o prefixo 'in-' ajuda a lembrar o que é verbo intransitivo?",m:"'In-' lembra 'não': a ação NÃO passa do sujeito para um objeto. O verbo se basta sozinho."}
+  ]
+ },
+ {
+  titulo:"Transitividade: VTD, VTI e bitransitivo",
+  corpo:`<p>Quando a ação <b>transita</b> (passa do sujeito para atingir um objeto), o verbo é <b>transitivo</b> e precisa de complemento. Há três casos:</p>
+  <p>➡️ <b>Verbo transitivo direto (VTD)</b>: a ação atinge o objeto <b>sem preposição</b>.<br><i>O menino perdoou <b>a ofensa</b>.</i> (perdoou o quê? a ofensa)</p>
+  <p>➡️ <b>Verbo transitivo indireto (VTI)</b>: a ação atinge o objeto <b>com preposição</b>.<br><i>O menino perdoou <b>ao agressor</b>.</i> (perdoou a quem? ao agressor)</p>
+  <p>➡️ <b>Verbo bitransitivo (VTD e VTI)</b>: a ação atinge <b>dois objetos</b>, um sem e outro com preposição.<br><i>O menino perdoou <b>a ofensa</b> <b>ao agressor</b>.</i> (perdoou o quê, a quem?)</p>
+  <div class="destaque">⚠️ A transitividade depende do <b>contexto</b>! O mesmo verbo pode ser intransitivo numa frase e transitivo em outra. Sempre analise a oração inteira.</div>`,
+  perguntas:[
+   {q:"Qual a diferença entre verbo transitivo direto e transitivo indireto?",m:"O transitivo direto liga-se ao objeto sem preposição ('perdoou a ofensa'); o transitivo indireto precisa de preposição ('perdoou ao agressor')."},
+   {q:"Em 'O menino perdoou a ofensa ao agressor', classifique a transitividade do verbo e explique.",m:"É bitransitivo (transitivo direto e indireto): tem dois complementos — 'a ofensa' (sem preposição, objeto direto) e 'ao agressor' (com preposição, objeto indireto)."},
+   {q:"Por que dizemos que a transitividade depende do contexto?",m:"Porque o mesmo verbo pode ter transitividades diferentes conforme a frase. Por isso analisamos a oração inteira, não o verbo isolado."}
+  ]
+ },
+ {
+  titulo:"Estrangeirismo",
+  corpo:`<p><b>Estrangeirismo</b> (ou empréstimo) é o uso de palavras de outras línguas que ainda <b>não foram adaptadas</b> ao português. Usamos por vários motivos: para nomear algo novo (<i>lockdown, podcast, hashtag</i>), para comunicar rápido um conceito global (<i>shopping, jeans</i>), para dar ênfase a um produto (<i>delivery, sale</i>) ou porque falta uma palavra exata em português (<i>design, spam</i>).</p>
+  <p>Com o tempo, algumas dessas palavras se "aportuguesam" e viram nacionais — foi o que aconteceu com <b>estresse, chique, gol, gangue, garçom</b>. Hoje a maioria dos empréstimos vem do inglês; mas até o século XIX a moda era imitar o <b>francês</b> (por isso aparecem termos franceses em autores antigos como José de Alencar).</p>
+  <div class="destaque">⚠️ Atenção da prova: em textos formais, concursos e vestibulares, o estrangeirismo costuma ser visto como <b>barbarismo</b> (desvio da norma-padrão). Quando usado, deve vir entre <b>aspas</b> ou em <b>itálico</b>.</div>`,
+  perguntas:[
+   {q:"O que é estrangeirismo? Dê dois exemplos.",m:"É o uso de palavras estrangeiras ainda não adaptadas ao português. Exemplos: 'delivery', 'podcast', 'home office', 'shopping' (qualquer palavra estrangeira não aportuguesada)."},
+   {q:"O que significa uma palavra estrangeira ter sido 'aportuguesada'? Dê um exemplo.",m:"Significa que ela foi adaptada à língua portuguesa (na escrita e na pronúncia) e passou a ser considerada nacional. Exemplos: estresse, chique, gol, gangue, garçom, futebol."},
+   {q:"Em uma prova formal, como o estrangeirismo deve ser marcado e por quê?",m:"Deve vir entre aspas ou em itálico, porque na norma-padrão o estrangeirismo é tratado como desvio (barbarismo); a marcação mostra que é uma palavra de outra língua, usada de propósito."}
+  ]
+ },
+ {
+  titulo:"\"Senão\" (junto) e \"se não\" (separado)",
+  corpo:`<p>Essa dupla cai muito e confunde todo mundo. O segredo é o <b>sentido</b>:</p>
+  <h3>SENÃO (junto)</h3>
+  <p>Use quando puder trocar por: <b>caso contrário</b>, <b>do contrário</b>, <b>mas (sim)</b>, <b>a não ser</b>, ou quando significar <b>defeito/falha</b> (substantivo).</p>
+  <div class="exemplo">"Diga a verdade, <b>senão</b> será desmascarado." (= caso contrário)<br>"Não brigava só na escola, <b>senão</b> em todo lugar." (= mas sim)<br>"Havia um <b>senão</b> no projeto." (= um defeito)</div>
+  <h3>SE NÃO (separado)</h3>
+  <p>Use quando puder trocar por <b>"caso não"</b> (é uma condição negativa).</p>
+  <div class="exemplo">"<b>Se não</b> falar a verdade, será desmascarado." (= caso não falar)<br>"Enfrentá-lo seria difícil, <b>se não</b> impossível." (= quando não)</div>
+  <div class="destaque">💡 Teste rápido: tente trocar por <b>"caso não"</b>. Se a frase continuar fazendo sentido, escreve-se <b>separado</b> ("se não"). Se não couber "caso não", escreve-se <b>junto</b> ("senão").</div>`,
+  perguntas:[
+   {q:"Qual é o teste rápido para saber se a escrita é 'senão' (junto) ou 'se não' (separado)?",m:"Tentar trocar por 'caso não'. Se couber, escreve-se separado ('se não'). Se não couber (e o sentido for 'caso contrário', 'mas', 'a não ser' ou 'defeito'), escreve-se junto ('senão')."},
+   {q:"Complete e explique: 'Leve o guarda-chuva, ______ voltará ensopado!'",m:"'Leve o guarda-chuva, SENÃO voltará ensopado!' (junto). Sentido de 'caso contrário' — não cabe 'caso não'."},
+   {q:"Complete e explique: 'Como eu poderia saber ______ perguntasse a você?'",m:"'Como eu poderia saber SE NÃO perguntasse a você?' (separado). Cabe 'caso não perguntasse' — é uma condição negativa."}
+  ]
+ }
+];
+
+let estado=JSON.parse(localStorage.getItem(CHAVE)||'null')||{respostas:{},conferido:{},auto:{},abertos:{}};
+
+function salvar(){
+  estado.ts=new Date().toLocaleString('pt-BR');
+  localStorage.setItem(CHAVE,JSON.stringify(estado));
+  document.getElementById('salvoInfo').textContent='💾 Salvo automaticamente · último: '+estado.ts;
+}
+
+function render(){
+  const cont=document.getElementById('blocos');
+  cont.innerHTML='';
+  BLOCOS.forEach((b,i)=>{
+    const desbloqueado = i===0 || estado.conferido[i-1];
+    const aberto = estado.abertos[i] && desbloqueado;
+    const div=document.createElement('div');
+    div.className='bloco'+(aberto?' aberto':'')+(desbloqueado?'':' bloqueado');
+    let perg='';
+    b.perguntas.forEach((p,j)=>{
+      const val=(estado.respostas[i]&&estado.respostas[i][j])||'';
+      const okcls=val.trim().length>=3?'ok':'';
+      perg+=`<div class="pergunta">
+        <div class="pq">${j+1}) ${p.q}</div>
+        <textarea data-b="${i}" data-p="${j}" class="${okcls}" oninput="resp(${i},${j},this.value)" ${estado.conferido[i]?'disabled':''}>${val.replace(/</g,'&lt;')}</textarea>
+        <div class="modelo ${estado.conferido[i]?'mostra':''}" id="m${i}_${j}"><div class="mt">✅ Resposta-modelo</div>${p.m}</div>
+      </div>`;
+    });
+    const auto=estado.auto[i];
+    div.innerHTML=`
+      <div class="bloco-cab" onclick="toggle(${i},${desbloqueado})">
+        <div class="nb">${desbloqueado?(i+1):'🔒'}</div>
+        <div class="tit">Bloco ${i+1} — ${b.titulo}</div>
+        <div class="estado">${estado.conferido[i]?'✅':(desbloqueado?'▾':'🔒')}</div>
+      </div>
+      <div class="bloco-corpo">
+        ${b.corpo}
+        ${perg}
+        <div class="acao-bloco">
+          <button class="btn-conferir" id="conf${i}" onclick="conferir(${i})">🔎 Conferir respostas</button>
+          <div class="autoaval ${estado.conferido[i]?'mostra':''}" id="aa${i}">
+            <span>Como você se saiu neste bloco?</span>
+            <button class="btn-acertei ${auto==='acertei'?'sel':''}" onclick="marcar(${i},'acertei')">😀 Acertei</button>
+            <button class="btn-revisar ${auto==='revisar'?'sel':''}" onclick="marcar(${i},'revisar')">📌 Preciso revisar</button>
+          </div>
+        </div>
+      </div>`;
+    cont.appendChild(div);
+    if(aberto) setTimeout(()=>checarBotao(i),0);
+  });
+  atualizarProgresso();
+}
+
+function toggle(i,desbloqueado){
+  if(!desbloqueado) return;
+  estado.abertos[i]=!estado.abertos[i];
+  salvar(); render();
+}
+function resp(i,j,v){
+  estado.respostas[i]=estado.respostas[i]||{};
+  estado.respostas[i][j]=v;
+  const ta=document.querySelector(`textarea[data-b="${i}"][data-p="${j}"]`);
+  if(ta) ta.className=v.trim().length>=3?'ok':'';
+  checarBotao(i); salvar();
+}
+function checarBotao(i){
+  const btn=document.getElementById('conf'+i); if(!btn) return;
+  const rs=estado.respostas[i]||{};
+  let ok=true;
+  for(let j=0;j<BLOCOS[i].perguntas.length;j++){ if(!rs[j]||rs[j].trim().length<3) ok=false; }
+  btn.classList.toggle('ativo',ok);
+}
+function conferir(i){
+  const rs=estado.respostas[i]||{};
+  for(let j=0;j<BLOCOS[i].perguntas.length;j++){ if(!rs[j]||rs[j].trim().length<3){ alert('Responda todas as perguntas (mínimo 3 letras) antes de conferir.'); return; } }
+  estado.conferido[i]=true;
+  estado.abertos[i]=true;
+  salvar(); render();
+  setTimeout(()=>{const el=document.getElementById('aa'+i); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});},80);
+}
+function marcar(i,tipo){
+  estado.auto[i]=tipo; salvar(); render();
+}
+function atualizarProgresso(){
+  const n=BLOCOS.filter((_,i)=>estado.conferido[i]).length;
+  document.getElementById('progTxt').textContent=n+' de '+BLOCOS.length+' blocos';
+  document.getElementById('progFill').style.width=(n/BLOCOS.length*100)+'%';
+  const todos=n===BLOCOS.length;
+  document.getElementById('boxPegadinhas').classList.toggle('mostra',todos);
+  document.getElementById('boxResumo').classList.toggle('mostra',todos);
+  if(todos){
+    const a=BLOCOS.filter((_,i)=>estado.auto[i]==='acertei').length;
+    const r=BLOCOS.filter((_,i)=>estado.auto[i]==='revisar').length;
+    document.getElementById('plAcertei').textContent=a;
+    document.getElementById('plRevisar').textContent=r;
+    document.getElementById('dicaFinal').innerHTML = r===0
+      ? '🏆 Você marcou "Acertei" em tudo! Dê uma última olhada nas 10 armadilhas acima e está pronta para a prova.'
+      : '📌 Você marcou <b>'+r+'</b> bloco(s) como "Preciso revisar". Volte a esses blocos e ao Resumo antes da prova — foque neles!';
+  }
+}
+function exportar(){
+  const blob=new Blob([JSON.stringify(estado,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='leitura_guiada_portugues_progresso.json'; a.click();
+}
+function importar(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{ try{ estado=JSON.parse(ev.target.result); salvar(); render(); alert('Progresso importado! 🎉'); }catch(_){ alert('Arquivo inválido.'); } };
+  r.readAsText(f);
+}
+function zerar(){
+  if(confirm('Apagar TODO o progresso desta leitura guiada? (Para outra criança usar)')){
+    estado={respostas:{},conferido:{},auto:{},abertos:{}};
+    localStorage.removeItem(CHAVE); render();
+    document.getElementById('salvoInfo').textContent='💾 Progresso salvo automaticamente neste navegador.';
+  }
+}
+if(estado.ts) document.getElementById('salvoInfo').textContent='💾 Salvo automaticamente · último: '+estado.ts;
+if(Object.keys(estado.abertos).length===0) estado.abertos[0]=true;
+render();
+</script>
+</body>
+</html>
